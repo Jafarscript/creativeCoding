@@ -1,0 +1,44 @@
+<html>
+  <head>
+    <title>Canvas Example</title>
+  </head>
+  <canvas width="600" height="600"></canvas>
+
+  <script>
+    let canvas = document.querySelector("canvas");
+    let context = canvas.getContext("2d");
+
+    context.fillStyle = "blue";
+    // context.fillRect(100, 100, 400, 400)
+
+    context.lineWidth = 2;
+    context.beginPath();
+    context.rect(100, 100, 400, 400);
+    // context.stroke()
+
+    context.beginPath();
+    context.arc(200, 200, 50, 0, 2 * Math.PI);
+    // context.stroke()
+
+    let width = 40;
+    let height = 40;
+    let gap = 20;
+    let x , y
+
+    for (let i = 0; i < 5; i++) {
+      for (let j = 0; j < 5; j++) {
+        x = 100 + (width + gap) * i;
+        y = 100 + (height + gap) * j;
+        context.beginPath();
+        context.rect(x, y, width, height);
+        context.stroke();
+
+        if (Math.random() > 0.5) {
+          context.beginPath();
+          context.arc(x + width / 2, y + height / 2, gap - 5, 0, 2 * Math.PI);
+          context.stroke();
+        }
+      }
+    }
+  </script>
+</html>
